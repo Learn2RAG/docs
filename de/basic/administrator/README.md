@@ -50,15 +50,14 @@ Eine kurze Liste empfohlener Sprachmodelle zum Herunterladen wird für einen sch
 #### Externe Sprachmodelle
 Ein externes (lokales oder Remote-) Sprachmodell kann verwendet werden, wenn es über eine OpenAI- oder Ollama-kompatible API verfügbar ist.
 Sie benötigen eine API-URL und (falls erforderlich) ein Zugriffstoken.
+
 ##### OpenAI's ChatGPT
-API-Typ
-: ChatOpenAI
-API-URL
-: (leer lassen)
-Zugriffstoken
-: `<Ihr Token>`
-Sprachmodell
-: `gpt-4o` oder ein anderes OpenAI Modell
+
+API-Typ: ChatOpenAI
+API-URL: (leer lassen)
+Zugriffstoken: `<Ihr Token>`
+Sprachmodell: `gpt-4o` oder ein anderes OpenAI Modell
+
 ### Datenquellen
 In diesem Untermenü werden existierende Datenquellen aufgeführt und es können neue Quellen konfiguriert werden. Dabei hat eine Datenquelle grundsätzlich einen Namen, den Sie frei wählen können, um später die Quelle auswählen zu können.
 
