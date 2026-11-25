@@ -6,4 +6,5 @@ permalink: /de/basic/entwicklerdokumentation
 parent: Deutsch
 ---
 
-Die Entwicklerdokumentation finden Sie in der englischen Version.
+
+
