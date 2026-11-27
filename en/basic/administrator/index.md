@@ -11,6 +11,8 @@ has_children: true
 *(Note: The following video is in German)*
 <video src="https://files.dice-research.org/projects/Learn2RAG/docs/de/basic/learn2rag-install-de.mp4" controls></video>
 
+> **Note:** Before deploying Learn2RAG in your organization, please take the legal aspects into account, e.g., the software license, the EU AI Act and the GDPR. See [Legal topics](/en/basic/administrator/law.html) for an overview.
+
 ## Requirements
 ### Hardware
 #### Disk space

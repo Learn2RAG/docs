@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Legal topics
-nav_order: 1
-permalink: /en/basic/administrator/law
-parent: English
+nav_order: 30
+permalink: /en/basic/administrator/law.html
+parent: Administrator Documentation
 ---
 
 ## License
@@ -34,10 +34,10 @@ From the perspective of the EU AI Act, a company deploying a RAG system for its 
 
 For limited-risk applications, the company must adhere to transparency obligations, ensuring employees are 
 1. aware they are interacting with an AI, and (transparency)
-2. are trained to work with AI (AI competency).
+2. trained to work with AI (AI competency).
 
 More information about the EU AI-Act for German companies can be found [here](https://www.bundesnetzagentur.de/DE/Fachthemen/Digitales/KI/start_ki.html).
 
 ## GDPR
 
-If a RAG system processes personal data, the company has to ensure that the system complies with GDPR. For example, such a RAG system has to respect access controls and the data has to be processed lawfully and transparently. An detailed discussion of the implications that RAG has with respect to the GDPR can be found [here](https://www.datenschutzkonferenz-online.de/media/oh/DSK_OH_RAG.pdf, in German).
+If a RAG system processes personal data, the company has to ensure that the system complies with GDPR. For example, such a RAG system has to respect access controls and the data has to be processed lawfully and transparently. A detailed discussion of the implications that RAG has with respect to the GDPR can be found [here](https://www.datenschutzkonferenz-online.de/media/oh/DSK_OH_RAG.pdf) (in German).

@@ -9,6 +9,8 @@ parent: Deutsch
 ## Videoübersicht
 <video src="https://files.dice-research.org/projects/Learn2RAG/docs/de/basic/learn2rag-install-de.mp4" controls></video>
 
+> **Hinweis:** Bevor Sie Learn2RAG in Ihrer Organisation einsetzen, beachten Sie bitte die rechtlichen Aspekte, z. B. die Softwarelizenz, die KI-Verordnung der EU (AI Act) und die DSGVO. Einen Überblick finden Sie unter [Rechtliche Themen](/de/basic/administrator/law.html).
+
 ## Anforderungen
 
 ### Hardware
