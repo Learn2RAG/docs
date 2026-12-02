@@ -266,13 +266,13 @@ UI:
 SIMPLE_AUTH:
   # Anmeldeinformationen für die Administrationsoberfläche
   username: admin
-  password: 123
+  password: change-me-too
 CHAT:
   # Chat-Oberfläche für andere in einem beliebigen Netzwerk verfügbar machen (oder das eigene angeben)
   host: '0.0.0.0'
   # Anmeldeinformationen für die Benutzeroberfläche
   username: user
-  password: 456
+  password: change-me
 TLS:
   KEYFILE: '/absolute/path/key.pem'
   CERTFILE: '/absolute/path/fullchain.pem'
@@ -295,6 +295,37 @@ SUGGESTED_MODELS:
       token: xxx
 
 ```
+
+### Authentifizierung
+
+Beide Weboberflächen können mit Benutzername und Passwort geschützt werden (HTTP-Basic-Authentifizierung). Die Anmeldeinformationen werden in der `config.yml` festgelegt.
+
+#### Chat
+
+```yml
+CHAT:
+  username: user
+  password: change-me
+```
+
+Stoppen Sie nach dem Ändern der Anmeldeinformationen die Pipeline und starten Sie sie erneut, damit die neuen Werte übernommen werden.
+
+#### Administrationsoberfläche
+
+```yml
+SIMPLE_AUTH:
+  username: admin
+  password: change-me-too
+```
+
+Damit wird die Administrationsoberfläche geschützt (standardmäßig Port 9000). Starten Sie den Konfigurator nach einer Änderung neu.
+
+Ist `CHAT` nicht gesetzt, verwendet der Chat stattdessen die Anmeldeinformationen aus `SIMPLE_AUTH`.
+
+#### Hinweise
+
+- Bei der Basic-Authentifizierung wird das Passwort mit jeder Anfrage übertragen. Wenn der Chat von anderen Rechnern aus erreichbar ist, aktivieren Sie [TLS](#erweiterte-konfiguration) oder betreiben Sie ihn hinter einem HTTPS-Reverse-Proxy.
+- Wählen Sie ein starkes Passwort. Wer die Chat-Anmeldeinformationen kennt, kann alle indexierten Dokumente durchsuchen, die der Chat bereitstellt.
 
 ## Fehlerbehebung
 

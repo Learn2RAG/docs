@@ -212,13 +212,13 @@ UI:
 SIMPLE_AUTH:
   # Credentials for the administrator interface
   username: admin
-  password: 123
+  password: change-me-too
 CHAT:
   # Make chat interface available for others on any network (or specify yours)
   host: '0.0.0.0'
   # Credentials for the user interface
   username: user
-  password: 456
+  password: change-me
 TLS:
   KEYFILE: '/absolute/path/key.pem'
   CERTFILE: '/absolute/path/fullchain.pem'
@@ -240,6 +240,33 @@ SUGGESTED_MODELS:
       model: gemma-3-27b-it
       token: xxx
 ```
+
+### Authentication
+Both web interfaces can be protected with a username and password (HTTP basic authentication). Set the credentials in `config.yml`.
+
+#### Chat
+```yml
+CHAT:
+  username: user
+  password: change-me
+```
+
+After changing the credentials, stop the pipeline and start it again so it picks them up.
+
+#### Admin UI
+```yml
+SIMPLE_AUTH:
+  username: admin
+  password: change-me-too
+```
+
+This protects the admin UI (port 9000 by default). Restart the configurator after changing it.
+
+If `CHAT` is not set, the chat uses the `SIMPLE_AUTH` credentials instead.
+
+#### Notes
+- Basic authentication sends the password with every request. If the chat can be reached from other machines, enable [TLS](#advanced-configuration) or put it behind an HTTPS reverse proxy.
+- Choose a strong password. Anyone with the chat credentials can search all indexed documents that the chat makes available.
 
 ## Troubleshooting
 ### Remove application and user data storage
