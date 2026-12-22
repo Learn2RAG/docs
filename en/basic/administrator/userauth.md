@@ -12,6 +12,8 @@ The import process still needs to be configured in a way that it can access all 
 ## OAuth
 ### Supported data sources
 - Drupal
+- SharePoint: the login uses the app registration of the data source, there are no separate OAuth fields.
+  The setup is described under [SharePoint](/en/basic/administrator/sharepoint.html); the following steps only apply to Drupal.
 
 ### Configuration
 #### Determine Learn2RAG chat URL

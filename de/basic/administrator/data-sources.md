@@ -4,6 +4,7 @@ title: Datenquellen
 permalink: /de/basic/administrator/data-sources.html
 parent: Administratorhandbuch
 nav_order: 4
+has_children: true
 ---
 
 
@@ -35,7 +36,8 @@ Zum Beispiel: `https://en.wikipedia.org/wiki/Berlin`. Client-seitig durch JavaSc
 ![configurator file source](/static/images/config-add-web-source.png)
 
 ## Microsoft
-Sie können eine SharePoint-Sammlung als Dokumentenquelle hinzufügen.
+Sie können eine SharePoint-Dokumentbibliothek als Dokumentenquelle hinzufügen, optional mit Zugriffskontrolle.
+Die Einrichtung ist unter [SharePoint](/de/basic/administrator/sharepoint.html) beschrieben.
 
 ### Unterstützte Dateitypen
 * **`.pptx`**
