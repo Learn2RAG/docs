@@ -219,6 +219,10 @@ CHAT:
   # Credentials for the user interface
   username: user
   password: change-me
+  # IP address(es) of a reverse proxy in front of the chat
+  forwarded-allow-ips: '192.0.2.10'
+  # Key to sign the login cookies (optional)
+  session-secret: 'a-long-random-value'
 TLS:
   KEYFILE: '/absolute/path/key.pem'
   CERTFILE: '/absolute/path/fullchain.pem'
@@ -267,6 +271,18 @@ If `CHAT` is not set, the chat uses the `SIMPLE_AUTH` credentials instead.
 #### Notes
 - Basic authentication sends the password with every request. If the chat can be reached from other machines, enable [TLS](#advanced-configuration) or put it behind an HTTPS reverse proxy.
 - Choose a strong password. Anyone with the chat credentials can search all indexed documents that the chat makes available.
+
+### Reverse proxy and session key
+
+Both settings belong in the `CHAT` section and only matter for login with a Microsoft account (OAuth).
+
+`forwarded-allow-ips`
+: IP address(es) of the reverse proxy. If the chat runs behind a proxy, it builds the redirect URI with its internal address without this entry, and the login fails.
+
+`session-secret`
+: Key used to sign the chat's login cookie. If it is missing or empty, Learn2RAG generates a random key once and stores it in the file `session_secret` in the pipeline's storage directory, so logins survive a restart. If set, it takes precedence over the file.
+
+Keep the key and the file `session_secret` secret: anyone who knows them can forge a cookie for any user. If the key is changed or the file is deleted, all users are logged out.
 
 ## Troubleshooting
 ### Remove application and user data storage

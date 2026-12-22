@@ -12,6 +12,8 @@ Der Importprozess muss weiterhin so konfiguriert sein, dass er auf alle Dokument
 ## OAuth
 ### Unterstützte Datenquellen
 - Drupal
+- SharePoint: Die Anmeldung läuft über die App-Registrierung der Datenquelle, eigene OAuth-Felder gibt es nicht.
+  Die Einrichtung ist unter [SharePoint](/de/basic/administrator/sharepoint.html) beschrieben, die folgenden Schritte gelten nur für Drupal.
 
 ### Konfiguration
 #### Bestimmen der Learn2RAG-Chat-URL

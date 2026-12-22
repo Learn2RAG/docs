@@ -4,6 +4,7 @@ permalink: /en/basic/administrator/data-sources.html
 parent: Administrator Documentation
 layout: default
 nav_order: 2
+has_children: true
 ---
 
 ## File System
@@ -30,7 +31,8 @@ Add URLs of web pages.
 For example: `https://en.wikipedia.org/wiki/Berlin`. Client-side Javascript generated content is not executed or parsed.
 
 ## Microsoft
-You can add a Sharepoint-Collecation as document source
+You can add a SharePoint document library as document source, optionally with access control.
+The setup is described under [SharePoint](/en/basic/administrator/sharepoint.html).
 
 ### Supported File Types
 * **`.pptx`**
