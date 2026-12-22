@@ -273,6 +273,10 @@ CHAT:
   # Anmeldeinformationen für die Benutzeroberfläche
   username: user
   password: change-me
+  # IP-Adresse(n) eines Reverse-Proxys vor dem Chat
+  forwarded-allow-ips: '192.0.2.10'
+  # Schlüssel zum Signieren der Anmelde-Cookies (optional)
+  session-secret: 'ein-langer-zufaelliger-wert'
 TLS:
   KEYFILE: '/absolute/path/key.pem'
   CERTFILE: '/absolute/path/fullchain.pem'
@@ -326,6 +330,18 @@ Ist `CHAT` nicht gesetzt, verwendet der Chat stattdessen die Anmeldeinformatione
 
 - Bei der Basic-Authentifizierung wird das Passwort mit jeder Anfrage übertragen. Wenn der Chat von anderen Rechnern aus erreichbar ist, aktivieren Sie [TLS](#erweiterte-konfiguration) oder betreiben Sie ihn hinter einem HTTPS-Reverse-Proxy.
 - Wählen Sie ein starkes Passwort. Wer die Chat-Anmeldeinformationen kennt, kann alle indexierten Dokumente durchsuchen, die der Chat bereitstellt.
+
+### Reverse-Proxy und Sitzungsschlüssel
+
+Beide Einstellungen gehören in den Abschnitt `CHAT` und sind nur für die Anmeldung mit einem Microsoft-Konto (OAuth) relevant.
+
+`forwarded-allow-ips`
+: IP-Adresse(n) des Reverse-Proxys. Läuft der Chat hinter einem Proxy, baut er ohne diesen Eintrag die Redirect-URI mit seiner internen Adresse, und die Anmeldung scheitert.
+
+`session-secret`
+: Schlüssel, mit dem das Anmelde-Cookie des Chats signiert wird. Fehlt er oder ist er leer, erzeugt Learn2RAG einmalig einen Zufallsschlüssel in der Datei `session_secret` im Speicherordner der Pipeline, sodass Anmeldungen einen Neustart überstehen. Ist er gesetzt, hat er Vorrang vor der Datei.
+
+Halten Sie den Schlüssel und die Datei `session_secret` geheim: Wer sie kennt, kann ein Cookie als beliebiger Benutzer erstellen. Wird der Schlüssel geändert oder die Datei gelöscht, werden alle Benutzer abgemeldet.
 
 ## Fehlerbehebung
 
